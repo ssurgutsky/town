@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квартира № 10 · Прогулка</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px system-ui,sans-serif;color:#243c32;background:#f5f3ef}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer,nav{display:flex;align-items:center;gap:8px}
+header,footer{justify-content:space-between;padding:14px 2vw}
+header{border-bottom:1px solid #dedcd4}
+footer{border-top:1px solid #dedcd4}
+h1{font:normal 25px Georgia;margin:0;letter-spacing:-.7px}
+small{display:block;color:#696e66;font-size:12px;line-height:1.6}
+nav,select{padding:4px;border:1px solid #d9d8d0;border-radius:13px;gap:3px;background:#fcfbf8}
+button,select{border:0;background:none;border-radius:9px;font:500 14px system-ui;color:inherit;padding:10px 14px;cursor:pointer;white-space:nowrap;touch-action:none;user-select:none}
+select{border:1px solid #c7c9bf;background:#fcfbf8;max-width:220px}
+button:hover{background:#ebe9e2}
+button[aria-pressed=true]{background:#2d483c;color:white}
+.label{position:absolute;transform:translate(-50%,-50%);padding:5px 8px;font-size:clamp(10px,1.1vw,13px);border:1px solid #ffffff8c;color:white;background:#243c32db;box-shadow:0 2px 6px #34241022}
+.label:hover{background:#934d31}
+#zoom,#pad{z-index:1}
+#walk:not([aria-pressed=true]){color:#9c4728;font-weight:650}
+main{position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+aside{position:absolute;top:15px;left:2vw;pointer-events:none;max-width:254px}
+aside span{display:block;font:23px/1.25 Georgia;margin:5px 0}
+strong{font:600 11px system-ui;color:#946345;letter-spacing:1.6px}
+#zoom,#pad{position:absolute;right:2vw;bottom:16px;flex-direction:column}
+#zoom button,#pad button{font-size:20px;padding:5px 12px}
+#pad,.walking #zoom{display:none}
+.walking #pad{display:grid;grid-template-columns:repeat(3,42px);opacity:.91}
+.walking aside{background:#fffdf5e8;padding:10px 15px;border-radius:10px}
+.walking aside span{margin:0;font-size:18px}
+.walking aside small{display:none}
+details{position:relative;font-size:13px}
+summary{cursor:pointer}
+details div{position:absolute;bottom:30px;right:0;background:#fffefa;border:1px solid #ddd8cc;border-radius:12px;width:min(335px,90vw);padding:20px;line-height:1.6;box-shadow:0 10px 40px #30292011}
+@media(max-width:1020px){
+ header,footer{flex-wrap:wrap;justify-content:center;padding:8px;gap:6px}
+ aside{top:8px;left:50%;transform:translateX(-50%);text-align:center;max-width:none;width:max-content}
+ aside span{font:16px Georgia;margin:1px}
+ aside small,header small,aside strong{display:none}
+ h1{font-size:20px}#zoom{bottom:5px}
+ button,select{font-size:13px;padding:7px 9px}
+ details div{right:-5px}
+}
+@media(max-width:750px){h1{display:none}footer small{width:100%;text-align:center}details div{right:-12px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Таунхаус № 10</h1><small>Фасад и интерьер</small></div>
+  <nav id="levels" aria-label="Выбор этажа">
+    <button>1 этаж</button><button>2 этаж</button><button>3 этаж</button><button>Все этажи</button>
+  </nav>
+  <nav id="modes" aria-label="Режим">
+    <button>3D</button><button>Сверху</button><button id="walk">Прогулка</button><button>С улицы</button>
+  </nav>
+</header>
+<main>
+  <canvas aria-label="Интерактивная модель квартиры"></canvas>
+  <aside><strong id="number"></strong><span id="title">Загрузка…</span><small id="info"></small></aside>
+  <nav id="zoom"><button title="Приблизить">+</button><button title="Отдалить">−</button><button title="Вернуть камеру">↺</button></nav>
+  <nav id="pad"><button data-key="ArrowLeft">↶</button><button data-key="KeyW">↑</button><button data-key="ArrowRight">↷</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></nav>
+</main>
+<footer>
+  <select aria-label="Перейти в комнату"><option value="">Перейти в комнату…</option></select>
+  <small id="tip"></small>
+  <details><summary>О проекте</summary><div>Эскиз по трём планам и фотографиям дома. На виде сверху фасад внизу. С улицы подойдите к стеклянной двери или воротам. Подъём по правому маршу, спуск по левому. Фон собран из фотографий, окружение условное. Высота помещений принята 2,8 м, шаг этажей 3 м. Размеры проёмов, кровля, оборудование и отделка ориентировочные. На мансарде доступна только площадка.</div></details>
+</footer>
+<script>/*APP*/</script>
+</body>
+</html>
